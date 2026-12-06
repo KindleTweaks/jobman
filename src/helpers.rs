@@ -1,7 +1,6 @@
 use std::process::Command;
 use std::thread;
 use std::time::Duration;
-use glob::glob;
 
 //Abstraction
 pub fn sh(cmd: &str, err: &str) -> Result<String, String> {
