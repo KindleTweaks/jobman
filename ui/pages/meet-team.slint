@@ -1,0 +1,42 @@
+import { Button } from "../button.slint";
+import { Page } from "../page.slint";
+
+export component MeetTeam inherits Page {
+    HorizontalLayout {
+        alignment: center;
+
+        VerticalLayout {
+            spacing: root.root-height * 0.02;
+
+            StyledText {
+                default-color: black;
+                width: 100%;
+                default-font-size: root.root-height * 0.023;
+                default-font-family: "Inter"; 
+                horizontal-alignment: center;
+                vertical-alignment: center;
+                text: @markdown("People who **helped** jailbreaks become **possible** over the years. Give them some love!");
+            }
+
+            StyledText {
+                default-color: black;
+                width: 100%;
+                default-font-size: root.root-height * 0.022;
+                default-font-family: "Inter"; 
+                horizontal-alignment: left;
+                vertical-alignment: center;
+                text: @markdown("- *Hackerdude*: WinterBreak, Wiki Creator\n- *Ava*: Sanctuary, Vera, Shadow Creator\n- *Sparklerfish*: Sanctuary, SpiderCat Creator\n- *Scam.net*: Wb2, ChromeCracker Collaborator\n- *Marek*: LanguageBreak, ChromeCracker Collaborator\n- *Katadelos*: Legacy Jailbreaks, Modern Tooling\n- *Clint*: Bluetooth, Testing\n- *Kaspar*: Reverse Engineering/Telemetry, KExec\n- *Penguins*: I wrote this message ;)\n- *Neon*: Initial Modding Wiki\n- *NiLuJe*: Incredible Tooling (EVERYTHING), Homebrew\n- *Ygjsz*: Android on Kindles!\n- *Yifan Lu*: KindleTool, Early Jailbreaks\n- *Twobob*, *Hawhill*: Creators of KUAL, Popular Homebrew\n- *Ixtab*: Rescue Packs, Early Jailbreaks\n- *Geekmaster*: Kubrick, 1.8V Jailbreak\n- *Bartek Fabiszewski*: Lots of Homebrew, Incl. kTerm\n- *Yogev Bar-On*, *tryol*: KindleDrip, KindleBreak\n- *Igor Skochinsky*: 1st person to RE the Kindle 1?");
+            }
+
+            StyledText {
+                default-color: black;
+                width: 100%;
+                default-font-size: root.root-height * 0.023;
+                default-font-family: "Inter"; 
+                horizontal-alignment: center;
+                vertical-alignment: center;
+                text: @markdown("\nThis is **not exhaustive**, but goes to show the immense **history** of Kindle Hacking since **2007**.");
+            }
+        }
+    }
+}

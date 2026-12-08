@@ -6,6 +6,7 @@ import { EnvironmentUpdate } from "pages/environment-update.slint";
 import { Background } from "background.slint";
 import { SSHUsbNet } from "pages/ssh-usb-net.slint";
 import { RecoveryManagement } from "pages/recovery-management.slint";
+import { MeetTeam } from "pages/meet-team.slint";
 
 /*
     This project scales relative to root.height, 
@@ -250,16 +251,27 @@ export component AppWindow inherits Window {
                 root.recovery_toggle();
             }
         }
+
+        if view == "Meet the Team": MeetTeam {
+            root-height: root.height;
+        }
     }
 
-    Text {
+    if root.view != "Meet the Team": StyledText {
         x: 0;
         y: root.boot-mode ? root.height * 0.9 : root.height * 0.95;
         width: parent.width;
-        text: root.boot-mode ? "Reason: " + root.boot-reason + "\nhttps://kindlemodding.org/recovery\nMade by KindleTweaks | v" + root.jobman-version : "Made by KindleTweaks | v" + root.jobman-version;
-        font-size: root.width * 0.03;
-        color: #4b5563;
+        text: root.boot-mode ? @markdown("Reason: \{root.boot-reason}\nhttps://kindlemodding.org/recovery\nMade by KindleTweaks | v\{root.jobman-version}") :
+        @markdown("Made by [KindleTweaks](meet-team) | v\{root.jobman-version}");
+        link-color: #000;
+        default-font-size: root.width * 0.03;
+        default-color: #4b5563;
         horizontal-alignment: center;
+
+        link-clicked(link) => {
+            //There is only one anyway
+            root.view = "Meet the Team"
+        }
     }
     
     //Error Dialog
