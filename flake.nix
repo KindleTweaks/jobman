@@ -77,6 +77,7 @@
           koxtoolchain
           rust
           pkgs.cargo-zigbuild
+          pkgs.slint-viewer
           pkgs.zig
           pkgs.autoconf
           pkgs.automake
