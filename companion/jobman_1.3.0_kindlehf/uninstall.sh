@@ -3,7 +3,7 @@
 rm -rf /mnt/us/jobman
 rm -f /mnt/us/documents/jobman.sh
 
-if [ -f /etc/upstart/jobman_recovery.conf ]; then
+if [ -f /etc/upstart/jobman_recovery.conf ] && [ "$1" != "upgrade" ]; then
     mntroot rw
 
     if ! grep -q "start on started system_setup" /etc/upstart/system_setup_after_shpm.conf; then
