@@ -703,8 +703,15 @@ fn on_boot_enable_wifi_ssh() -> Result<bool, String> {
     let enabled = args.any(|arg| arg == "--on-boot-wifi-ssh");
     if enabled {
         let ssh_config = load_ssh_config()?;
-        if !ssh_config.allow_password_login {
-            enable_wifi_ssh()?;
+        if ssh_config.allow_password_login {
+            println!("Not enabling Wifi SSH because password login is allowedf")
+        } else {
+            if wifi_ssh_enabled() {
+                println!("Wifi SSH already enabled");    
+            } else {
+                println!("Enabling Wifi SSH");
+                enable_wifi_ssh()?;
+            }
         }
     }
     Ok(enabled)
