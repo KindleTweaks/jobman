@@ -20,6 +20,12 @@ static BASKERVILLE: &[u8] = include_bytes!("./libre-baskerville.ttf");
 */
 
 fn main() {
+    let boot_wifi_ssh = on_boot_enable_wifi_ssh().expect("SSH to be correctly configured");
+    if boot_wifi_ssh {
+        // Called with --on-boot-wifi-ssh and so should quit now as we've done what was needed
+        return;
+    }
+
     #[cfg(all(target_os = "linux", target_arch = "arm"))]
     let backend = slint_backend_kindle::install(INTER).expect("Failed to Install!");
 
@@ -687,4 +693,26 @@ fn recovery_run_kmclog() -> Result<(), String> {
     sh("/var/local/kmc/sbin/kmclog.sh", "Failed to generate KMCLog!")?;
 
     Ok(())
+}
+
+// On-boot only WiFi SSH enable
+// Returns true/false if we were called with --on-boot-wifi-ssh
+// Only enables if called with that _and_ password auth is disabled
+fn on_boot_enable_wifi_ssh() -> Result<bool, String> {
+    let mut args = env::args().skip(1);
+    let enabled = args.any(|arg| arg == "--on-boot-wifi-ssh");
+    if enabled {
+        let ssh_config = load_ssh_config()?;
+        if ssh_config.allow_password_login {
+            println!("Not enabling Wifi SSH because password login is allowedf")
+        } else {
+            if wifi_ssh_enabled() {
+                println!("Wifi SSH already enabled");    
+            } else {
+                println!("Enabling Wifi SSH");
+                enable_wifi_ssh()?;
+            }
+        }
+    }
+    Ok(enabled)
 }
