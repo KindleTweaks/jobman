@@ -434,18 +434,20 @@ fn usb_connected(udc_dir: &Path) -> Result<(), String> {
             udc_dir.display()
         )
     })?;
-    let mut read_error = None;
+    let mut read_error: Option<std::io::Error> = None;
 
-    for controller in controllers {
-        let state = controller.and_then(|entry| fs::read_to_string(entry.path().join("state")));
-        match state {
-            Ok(state) if state.trim() == "configured" => return Ok(()),
-            Ok(_) => {}
-            Err(err) => {
-                read_error.get_or_insert(err);
-            }
+for controller in controllers {
+    let state = controller.and_then(|entry| std::fs::read_to_string(entry.path().join("state")));
+    match state {
+        // Stand USB Gadget/UDC point "configured"；some mode（like oasis3 ）output "1"
+        Ok(state) if matches!(state.trim(), "configured" | "1") => return Ok(()),
+        Ok(_) => {}
+        Err(err) => {
+            read_error.get_or_insert(err);
         }
     }
+}
+
 
     if let Some(err) = read_error {
         return Err(format!("Failed to read USB device controller state: {err}"));
